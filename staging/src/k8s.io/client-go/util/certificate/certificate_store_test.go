@@ -21,6 +21,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"k8s.io/klog/v2/ktesting"
 )
 
 func TestUpdateSymlinkExistingFileError(t *testing.T) {
@@ -236,7 +238,8 @@ func TestUpdateNoRotation(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	s, err := NewFileStore(prefix, dir, dir, certFile, keyFile)
+	logger, _ := ktesting.NewTestContext(t)
+	s, err := NewFileStoreWithLogger(logger, prefix, dir, dir, certFile, keyFile)
 	if err != nil {
 		t.Fatalf("Got %v while creating a new store.", err)
 	}
@@ -271,7 +274,8 @@ func TestUpdateRotation(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	s, err := NewFileStore(prefix, dir, dir, certFile, keyFile)
+	logger, _ := ktesting.NewTestContext(t)
+	s, err := NewFileStoreWithLogger(logger, prefix, dir, dir, certFile, keyFile)
 	if err != nil {
 		t.Fatalf("Got %v while creating a new store.", err)
 	}
@@ -306,7 +310,8 @@ func TestUpdateTwoCerts(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	s, err := NewFileStore(prefix, dir, dir, certFile, keyFile)
+	logger, _ := ktesting.NewTestContext(t)
+	s, err := NewFileStoreWithLogger(logger, prefix, dir, dir, certFile, keyFile)
 	if err != nil {
 		t.Fatalf("Got %v while creating a new store.", err)
 	}
@@ -344,7 +349,8 @@ func TestUpdateWithBadCertKeyData(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	s, err := NewFileStore(prefix, dir, dir, certFile, keyFile)
+	logger, _ := ktesting.NewTestContext(t)
+	s, err := NewFileStoreWithLogger(logger, prefix, dir, dir, certFile, keyFile)
 	if err != nil {
 		t.Fatalf("Got %v while creating a new store.", err)
 	}
@@ -381,7 +387,8 @@ func TestCurrentPairFile(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	store, err := NewFileStore("kubelet-server", dir, dir, "", "")
+	logger, _ := ktesting.NewTestContext(t)
+	store, err := NewFileStoreWithLogger(logger, "kubelet-server", dir, dir, "", "")
 	if err != nil {
 		t.Fatalf("Failed to initialize certificate store: %v", err)
 	}
@@ -419,7 +426,8 @@ func TestCurrentCertKeyFiles(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	store, err := NewFileStore(prefix, dir, dir, certFile, keyFile)
+	logger, _ := ktesting.NewTestContext(t)
+	store, err := NewFileStoreWithLogger(logger, prefix, dir, dir, certFile, keyFile)
 	if err != nil {
 		t.Fatalf("Failed to initialize certificate store: %v", err)
 	}
@@ -457,7 +465,8 @@ func TestCurrentTwoCerts(t *testing.T) {
 	}
 
 	//nolint:logcheck // Intentionally uses the old API.
-	store, err := NewFileStore(prefix, dir, dir, certFile, keyFile)
+	logger, _ := ktesting.NewTestContext(t)
+	store, err := NewFileStoreWithLogger(logger, prefix, dir, dir, certFile, keyFile)
 	if err != nil {
 		t.Fatalf("Failed to initialize certificate store: %v", err)
 	}
@@ -489,7 +498,8 @@ func TestCurrentNoFiles(t *testing.T) {
 	}()
 
 	//nolint:logcheck // Intentionally uses the old API.
-	store, err := NewFileStore("kubelet-server", dir, dir, "", "")
+	logger, _ := ktesting.NewTestContext(t)
+	store, err := NewFileStoreWithLogger(logger, "kubelet-server", dir, dir, "", "")
 	if err != nil {
 		t.Fatalf("Failed to initialize certificate store: %v", err)
 	}
